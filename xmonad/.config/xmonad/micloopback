@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+ID=$(pactl list short modules | awk '$2 == "module-loopback" {print $1; exit}')
+if [[ -n "$ID" ]]; then
+  pactl unload-module "$ID"
+else
+  pactl load-module module-loopback latency_msec=10
+fi
